@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'counter_buttons.dart';
-import 'counter_display.dart';
+import 'package:get/get.dart';
+import 'pages/counter_builder_page.dart';
+import 'pages/counter_obx_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -11,77 +12,41 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    // GetMaterialApp wajib agar Get.snackbar & Get.defaultDialog jalan tanpa BuildContext
+    return GetMaterialApp(
       title: 'Aplikasi Counter',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
         useMaterial3: true,
       ),
-      home: const CounterPage(),
+      home: const HomePage(),
     );
   }
 }
 
-class CounterPage extends StatefulWidget {
-  const CounterPage({super.key});
-
-  @override
-  State<CounterPage> createState() => _CounterPageState();
-}
-
-class _CounterPageState extends State<CounterPage> {
-  int _counter = 0;
-
-  @override
-  void initState() {
-    super.initState();
-    debugPrint('Counter dimulai');
-  }
-
-  @override
-  void dispose() {
-    debugPrint('Counter ditutup');
-    super.dispose();
-  }
-
-  void _add() {
-    setState(() {
-      _counter++;
-    });
-  }
-
-  void _subtract() {
-    if (_counter > 0) {
-      setState(() {
-        _counter--;
-      });
-    }
-  }
-
-  void _reset() {
-    setState(() {
-      _counter = 0;
-    });
-  }
+class HomePage extends StatelessWidget {
+  const HomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Aplikasi Counter'),
+        title: const Text('Refactor Counter ke GetX'),
         centerTitle: true,
       ),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            CounterDisplay(value: _counter),
-            const SizedBox(height: 32),
-            CounterButtons(
-              onAdd: _add,
-              onSubtract: _subtract,
-              onReset: _reset,
+            ElevatedButton(
+              onPressed: () => Get.to(() => const CounterObxPage()),
+              child: const Text('Versi Obx'),
+            ),
+            const SizedBox(height: 12),
+            ElevatedButton(
+              onPressed: () => Get.to(() => const CounterBuilderPage()),
+              child: const Text('Versi GetBuilder'),
             ),
           ],
         ),
