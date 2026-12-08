@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'pages/counter_builder_page.dart';
-import 'pages/counter_obx_page.dart';
+import 'package:get_storage/get_storage.dart';
 
-void main() {
+import 'controllers/settings_controller.dart';
+import 'routes/app_pages.dart';
+import 'routes/app_routes.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await GetStorage.init();
   runApp(const MyApp());
 }
 
@@ -12,45 +17,24 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // GetMaterialApp wajib agar Get.snackbar & Get.defaultDialog jalan tanpa BuildContext
+    final isDark =
+        GetStorage().read<bool>(SettingsController.darkModeKey) ?? false;
+
     return GetMaterialApp(
-      title: 'Aplikasi Counter',
+      title: 'Navigasi GetX',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
+        colorSchemeSeed: Colors.indigo,
         useMaterial3: true,
       ),
-      home: const HomePage(),
-    );
-  }
-}
-
-class HomePage extends StatelessWidget {
-  const HomePage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Refactor Counter ke GetX'),
-        centerTitle: true,
+      darkTheme: ThemeData(
+        colorSchemeSeed: Colors.indigo,
+        brightness: Brightness.dark,
+        useMaterial3: true,
       ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            ElevatedButton(
-              onPressed: () => Get.to(() => const CounterObxPage()),
-              child: const Text('Versi Obx'),
-            ),
-            const SizedBox(height: 12),
-            ElevatedButton(
-              onPressed: () => Get.to(() => const CounterBuilderPage()),
-              child: const Text('Versi GetBuilder'),
-            ),
-          ],
-        ),
-      ),
+      themeMode: isDark ? ThemeMode.dark : ThemeMode.light,
+      initialRoute: AppRoutes.home,
+      getPages: AppPages.pages,
     );
   }
 }
